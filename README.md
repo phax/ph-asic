@@ -9,10 +9,12 @@
 
 # News and Noteworthy
 
-v4.1.1 - work in progress
+v4.1.1 - 2026-12-14
 * Removed OSGI bundling
 * Requires at least ph-commons 12.9.2
-* ASiC containers are now read with `LimitedZipInputStream` from ph-commons: content that is not a ZIP archive is refused, and the number of entries and the total uncompressed size are limited (defaults of `ZipWalkerSettings`: 100.000 entries, 1 GiB). A violation is reported as `InvalidZipException`. The limits can be changed with `AsicReaderFactory.setZipSettings` and `AsicVerifierFactory.setZipSettings`
+* ASiC containers are now read with `LimitedZipInputStream` from ph-commons: content that is not a ZIP archive is refused, and the number of entries and the total uncompressed size are limited (defaults of `ZipWalkerSettings`: 100.000 entries, 1 GiB).
+  A violation is reported as `InvalidZipException`.
+  The limits can be changed with `AsicReaderFactory.setZipSettings` and `AsicVerifierFactory.setZipSettings`
 * The `mimetype` entry is limited to 1 KB (`AsicInputStream.MAX_MIMETYPE_ENTRY_BYTES`) and each `META-INF/` entry to 10 MB (`AbstractAsicReader.MAX_METADATA_ENTRY_BYTES`), because they are read into memory
 * A read error while reading the content of an entry is no longer silently ignored (which truncated the content) but thrown as `IOException`
 * Added the new class `com.helger.asic.CAsicVersion` with the constants `BUILD_VERSION` and `BUILD_TIMESTAMP`, read from the build-time generated `ph-asic-version.properties`
@@ -98,7 +100,7 @@ v1.0.0 - 2018-02-13
 
 # Associated Signature Container (ASiC)
 
-An ASiC file is simply a ZIP archive created according to some rules set forth in the specifications. 
+An ASiC file is simply a ZIP archive created according to some rules set forth in the specifications.
 
 The benefits of using containers for message transfer are:
 * all files are kept together as a single collection.
@@ -129,7 +131,7 @@ Replace `x.y.z` with the real version number.
 ## Gradle considerations
 
 This project relies on JDK version based Maven profile activation.
-See https://github.com/phax/ph-jaxb-pom#gradle-usage for help on this specific issue. 
+See https://github.com/phax/ph-jaxb-pom#gradle-usage for help on this specific issue.
 
 ## What does it look like?
 
